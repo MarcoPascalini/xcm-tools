@@ -80,4 +80,11 @@ describe('isSystemAsset', () => {
 
     expect(isSystemAsset(asset)).toBe(false)
   })
+  it('returns true for { parents: Parents.ONE, interior: "Here" }', () => {
+    const asset = {
+      symbol: 'DOT',
+      location: { parents: Parents.ONE, interior: 'Here' }
+    } as TAssetInfo
+    expect(isSystemAsset(asset)).toBe(true)
+  })
 })
