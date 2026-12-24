@@ -36,4 +36,8 @@ describe('normalizeSymbol', () => {
     expect(normalizeSymbol('BTC')).toBe('btc')
     expect(normalizeSymbol('ksm')).toBe('ksm')
   })
+  it('does not strip xc or .e when doing so would produce an empty string', () => {
+    expect(normalizeSymbol('xc')).toBe('xc')
+    expect(normalizeSymbol('.e')).toBe('.e')
+  })
 })

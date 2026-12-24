@@ -8,8 +8,8 @@ export const normalizeSymbol = (symbol?: string): string => {
   if (!symbol) return ''
 
   let s = symbol.toLowerCase()
-  if (s.startsWith('xc')) s = s.substring(2)
-  if (s.endsWith('.e')) s = s.slice(0, -2)
+  if (s.startsWith('xc') && s.length > 2) s = s.substring(2)
+  if (s.endsWith('.e') && s.length > 2) s = s.slice(0, -2)
 
   return s
 }
